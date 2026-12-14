@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1: Introduce Yourself | Teacher Pablo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --plum: #78025B;
+      --plum-dark: #560141;
+      --plum-light: #9e1b7d;
+      --plum-tint: rgba(120, 2, 91, 0.08);
+      --cream: #FFF1EB;
+      --card-bg: #FFFFFF;
+      --text-main: #2A1A24;
+      --text-muted: #66525E;
+      --border: #E5CFD9;
+      --success: #1E7E48;
+      --success-bg: #E8F6EE;
+      --error: #B82538;
+      --error-bg: #FDECEF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--plum);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 28px 16px 120px;
+    }
+
+    .worksheet-sheet {
+      max-width: 860px;
+      margin: 0 auto;
+      background-color: var(--cream);
+      border-radius: 20px;
+      padding: 40px 44px;
+      box-shadow: 0 20px 50px rgba(34, 0, 18, 0.35);
+    }
+
+    /* Header */
+    .header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      background-color: var(--plum);
+      color: var(--cream);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.15rem;
+      color: var(--plum);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-top: 6px;
+    }
+
+    .student-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .meta-field {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .meta-field input {
+      border: none;
+      border-bottom: 1.5px solid var(--plum);
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      font-weight: 600;
+      width: 145px;
+      margin-left: 6px;
+      outline: none;
+    }
+
+    /* Instructions Banner */
+    .instructions-box {
+      background-color: var(--card-bg);
+      border-left: 5px solid var(--plum);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      font-size: 0.93rem;
+      box-shadow: 0 4px 12px rgba(120, 2, 91, 0.05);
+    }
+
+    .instructions-box strong {
+      color: var(--plum);
+    }
+
+    /* Sandwich Technique Reference Card */
+    .sandwich-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      box-shadow: 0 6px 18px rgba(120, 2, 91, 0.06);
+    }
+
+    .sandwich-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sandwich-header h2 {
+      font-size: 1.15rem;
+      color: var(--plum);
+      font-weight: 700;
+    }
+
+    .sandwich-layers {
+      display: grid;
+      gap: 10px;
+    }
+
+    .layer {
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .layer-bread {
+      background-color: var(--plum-tint);
+      border: 1px solid rgba(120, 2, 91, 0.2);
+    }
+
+    .layer-filling {
+      background-color: #FFF9F6;
+      border: 1px dashed var(--plum-light);
+    }
+
+    .layer-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--plum);
+      margin-bottom: 4px;
+    }
+
+    .layer p {
+      font-size: 0.92rem;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 0.88rem;
+    }
+
+    .ref-pill {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    /* Exercise Blocks */
+    .exercise-block {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(120, 2, 91, 0.04);
+    }
+
+    .exercise-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--plum);
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .exercise-header h3 {
+      font-size: 1.15rem;
+      color: var(--plum);
+      font-weight: 700;
+    }
+
+    .exercise-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      padding-left: 44px;
+    }
+
+    .question-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .question-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background-color: #FFFBF9;
+      border: 1px solid #F0E1E8;
+      border-radius: 10px;
+      font-size: 0.96rem;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: var(--plum);
+      min-width: 22px;
+    }
+
+    input.blank-input,
+    select.blank-select {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 6px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      transition: border-color 0.2s, background-color 0.2s;
+      outline: none;
+    }
+
+    input.blank-input {
+      min-width: 140px;
+    }
+
+    input.blank-input.wide {
+      min-width: 230px;
+    }
+
+    input.blank-input:focus,
+    select.blank-select:focus {
+      border-color: var(--plum);
+    }
+
+    /* Grading states */
+    .is-correct {
+      border-color: var(--success) !important;
+      background-color: var(--success-bg) !important;
+      color: var(--success) !important;
+      font-weight: 600;
+    }
+
+    .is-incorrect {
+      border-color: var(--error) !important;
+      background-color: var(--error-bg) !important;
+      color: var(--error) !important;
+    }
+
+    .feedback-icon {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-left: 4px;
+    }
+
+    /* Final Challenge Section */
+    .challenge-block {
+      border: 2px solid var(--plum);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF7F3 100%);
+    }
+
+    .dialog-box {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: grid;
+      gap: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .dialog-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .speaker {
+      font-weight: 700;
+      color: var(--plum);
+      min-width: 68px;
+    }
+
+    /* Answer Key Section */
+    .answer-key-panel {
+      display: none;
+      margin-top: 28px;
+      background-color: #FFFFFF;
+      border: 2px dashed var(--plum);
+      border-radius: 16px;
+      padding: 24px 28px;
+    }
+
+    .answer-key-panel.visible {
+      display: block;
+    }
+
+    .answer-key-panel h4 {
+      color: var(--plum);
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+
+    .key-col h5 {
+      color: var(--plum-dark);
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .key-col ul {
+      padding-left: 18px;
+      color: var(--text-main);
+    }
+
+    /* Sticky Grading Footer */
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: rgba(255, 241, 235, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 2px solid var(--plum);
+      padding: 14px 20px;
+      box-shadow: 0 -8px 24px rgba(42, 0, 22, 0.2);
+      z-index: 100;
+    }
+
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .score-display {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--plum);
+      background: var(--card-bg);
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--plum);
+    }
+
+    .footer-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--plum);
+      color: var(--cream);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--plum-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--card-bg);
+      color: var(--plum);
+      border: 1.5px solid var(--plum);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--plum-tint);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--plum);
+      color: var(--plum);
+    }
+
+    @media (max-width: 640px) {
+      .worksheet-sheet {
+        padding: 26px 20px;
+      }
+      .exercise-desc {
+        padding-left: 0;
+      }
+      .header h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="worksheet-sheet">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <span class="brand-tag">Teacher Pablo • ESL Level 1</span>
+        <h1>Unit 1: Introduce Yourself</h1>
+        <p class="subtitle">Greetings, Cities &amp; Countries, Origin, and Nationalities</p>
+      </div>
+      <div class="student-meta">
+        <div class="meta-field">
+          Student: <input type="text" placeholder="Your name" aria-label="Student Name" />
+        </div>
+        <div class="meta-field">
+          Date: <input type="text" placeholder="MM/DD/YYYY" aria-label="Date" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Initial Instructions -->
+    <div class="instructions-box">
+      <strong>Instructions:</strong> Review the <em>Sandwich Technique</em> guide below, then complete Exercises 1 through 4. Both full forms (<em>I am</em>) and contractions (<em>I’m</em>) are accepted where appropriate. Click <strong>Check My Answers</strong> at the bottom to see your score!
+    </div>
+
+    <!-- Sandwich Technique Component -->
+    <section class="sandwich-card" aria-label="The Sandwich Technique Reference">
+      <div class="sandwich-header">
+        <span class="badge-num" style="width:28px;height:28px;font-size:0.85rem;">★</span>
+        <h2>The Sandwich Technique: Building a Complete Introduction</h2>
+      </div>
+      <div class="sandwich-layers">
+        <div class="layer layer-bread">
+          <div class="layer-title">1. Top Bread — Warm Greeting &amp; Name</div>
+          <p><strong>Hello! / Hi!</strong> I’m <strong>[Name]</strong>. &nbsp;•&nbsp; Are you <strong>[Name]</strong>? — Yes, I am. / No, I’m not. (<em>Excuse me. / Oh, sorry!</em>)</p>
+        </div>
+        <div class="layer layer-filling">
+          <div class="layer-title">2. The Filling — City, Country &amp; Nationality</div>
+          <p><strong>Where are you from?</strong> — I’m from <strong>[City]</strong>. It’s a city <strong>in</strong> <strong>[Country]</strong>. &nbsp;•&nbsp; <strong>What nationality are you?</strong> — I’m <strong>[Nationality]</strong>.</p>
+          <div class="ref-grid">
+            <div class="ref-pill">Japan → <strong>Japanese</strong></div>
+            <div class="ref-pill">Mexico → <strong>Mexican</strong></div>
+            <div class="ref-pill">Spain → <strong>Spanish</strong></div>
+            <div class="ref-pill">the UK → <strong>British</strong></div>
+            <div class="ref-pill">the US → <strong>American</strong></div>
+            <div class="ref-pill">Italy → <strong>Italian</strong></div>
+          </div>
+        </div>
+        <div class="layer layer-bread">
+          <div class="layer-title">3. Bottom Bread — Polite Closing &amp; Turn-Taking</div>
+          <p><strong>Nice to meet you.</strong> — Nice to meet you, <strong>too</strong>. &nbsp;•&nbsp; <strong>And you?</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exercise 1 -->
+    <section class="exercise-block">
+      <div class="exercise-header">
+        <span class="badge-num">1</span>
+        <h3>Greetings, Names &amp; Confirmations</h3>
+      </div>
+      <p class="exercise-desc">Complete each line with the correct expression or verb form (<em>I’m, Are you, Yes, I am, No, I’m not, Excuse me, sorry, too</em>).</p>
+      <ul class="question-list">
+        <li class="question-item">
+          <span class="q-num">1.</span>
+          <span>Hello!</span>
+          <input type="text" class="blank-input" data-answers="i'm|i am" placeholder="Type here..." />
+          <span>Daniel. Nice to meet you.</span>
+          <span class="feedback-icon"></span>
+        </li>
+        <li class="question-item">
+          <span class="q-num">2.</span>
+          <span>Hi, Daniel! Nice to meet you,</span>
+          <input type="text" class="blank-input" data-answers="too" placeholder="Type here..." />
+          <span>.</span>
+          <span class="feedback-icon"></span>
+        </li>
+        <li class="question-item">
+          <span class="q-num">3.</span>
+          <input type="text" class="blank-input" data-answers="excuse me" placeholder="Type here..." />
+          <span>. Are you Sofia?</span>
+          <span class="feedback-icon"></span>
+        </li>
+        <li class="question-item">
+          <span class="q-num">4.</span>
+          <span>— Are you Carlos? &nbsp; — No,</span>
+          <input type="text" class="blank-input" data-answers="i'm not|i am not" placeholder="Type here..." />
+          <span>. — Oh,</span>
+          <input type="text" class="blank-input" data-answers="sorry" placeholder="Type here..." />
+          <span>!</span>
+          <span class="feedback-icon"></span>
+        </li>
+        <li class="question-item">
+          <span class="q-num">5.</span>
+          <span>—</span>
+          <input type="text" class="blank-input" data-answers="are you" placeholder="Type here..." />
+          <span>Elena? &nbsp; — Yes,</span>
+          <input type="text" class="blank-input" data-answers="i am" placeholder="Type here..." />
+          <span>.</span>
+          <span class="feedback-icon"></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Exercise 2 -->
+    <section class="exercise-block">
+      <div class="exercise-header">
+        <span class="badge-num">2</span>
+        <h3>Cities &amp; Countries (<em>in, or, a city, a country, Where, What</em>)</h3>
+      </div>
+      <p class="exercise-desc">Choose the best word or phrase to complete each question and answer.</p>
+      <ul class="question-list">
+        <li class="question-item">
+          <span class="q-num">1.</span>
+          <span>Paris is a city</span>
+          <select class="blank-select" data-answers="in">
+            <option value="">-- select --</option>
+            <option value="in">in</option>
+            <option value="or">or</option>
+            <option value="from">from</option>
+          </select>
+          <span>France.</span>
+          <span class="feedback-icon"></span>
+        </li>
+        <li class="question-item">
+          <span class="q-num">2.</span>
+          <span>Is New York in Canada</span>
+          <select class="blank-select" data-answers="or">
+            <option value="">-- select --</option>
+            <option value="in">in</option>
+            <option value="or">or</option>
+            <option value="it">it</option>
+          </select>
+          <span>the United States?</span>
+          <span class="feedback-icon"></span>
+        </li>
+        <li class="question-item">
+          <span class="q-num">3.</span>
+          <span>Is Japan a city? — No, it’s</span>
+          <select class="blank-select" data-answers="a country">
+            <option value="">-- select --</option>
+            <option value="a city">a city</option>
+            <option value="a country">a country</option>
+            <option value="nationality">nationality</option>
+          </select>
+          <span>.</span>
+          <span class="feedback-icon"></span>
+        </li>
+        <li class="question-item">
+          <span class="q-num">4.</span>
+          <select class="blank-select" data-answers="where">
+            <option value="">-- select --</option>
+            <option value="what">What</option>
+            <option value="where">Where</option>
+            <option value="am">Am</option>
+          </select>
+          <span>is London? — It’s in the UK.</span>
+          <span class="feedback-icon"></span>
+        </li>
+        <li class="question-item">
+          <span class="q-num">5.</span>
+          <select class="blank-select" data-answers="what city">
+            <option value="">-- select --</option>
+            <option value="where city">Where city</option>
+            <option value="what city">What city</option>
+            <option value="is city">Is city</option>
+          </select>
+          <span>is this? — It’s Tokyo.</span>
+          <span class="feedback-icon"></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Exercise 3 -->
+    <section class="exercise-block">
+      <div class="exercise-header">
+        <span class="badge-num">3</span>
+        <h3>Origin &amp; Nationalities</h3>
+      </div>
+      <p class="exercise-desc">Write the matching nationality or complete the questions using the unit vocabulary.</p>
+      <ul class="question-list">
+        <li class="question-item">
+          <span class="q-num">1.</span>
+          <span>I’m from Mexico. I’m</span>
+          <input type="text" class="blank-input" data-answers="mexican" placeholder="nationality" />
+          <span>.</span>
+          <span class="feedback-icon"></span>
+        </li>
+        <li class="question-item">
+          <span class="q-num">2.</span>
+          <span>You’re from Spain. You’re</span>
+          <input type="text" class="blank-input" data-answers="spanish" placeholder="nationality" />
+          <span>.</span>
+          <span class="feedback-icon"></span>
+        </li>
+        <li class="question-item">
+          <span class="q-num">3.</span>
+          <span>Kenji is from Japan. He is</span>
+          <input type="text" class="blank-input" data-answers="japanese" placeholder="nationality" />
+          <span>.</span>
+          <span class="feedback-icon"></span>
+        </li>
+        <li class="question-item">
+          <span class="q-num">4.</span>
+          <span>I’m from the UK. I’m</span>
+          <input type="text" class="blank-input" data-answers="british" placeholder="nationality" />
+          <span>.</span>
+          <span class="feedback-icon"></span>
+        </li>
+        <li class="question-item">
+          <span class="q-num">5.</span>
+          <span>—</span>
+          <input type="text" class="blank-input wide" data-answers="where are you from" placeholder="Question about origin..." />
+          <span>? &nbsp; — I’m from Rome, Italy.</span>
+          <span class="feedback-icon"></span>
+        </li>
+        <li class="question-item">
+          <span class="q-num">6.</span>
+          <span>— I’m from New York.</span>
+          <input type="text" class="blank-input" data-answers="am i" placeholder="Verb + pronoun" />
+          <span>French? &nbsp; — No,</span>
+          <input type="text" class="blank-input" data-answers="you're not|you are not" placeholder="Negative response" />
+          <span>. You’re American.</span>
+          <span class="feedback-icon"></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Exercise 4: Final Challenge -->
+    <section class="exercise-block challenge-block">
+      <div class="exercise-header">
+        <span class="badge-num">4</span>
+        <h3>Final Challenge: Complete the First-Day Dialog</h3>
+      </div>
+      <p class="exercise-desc">Put everything together to complete this natural conversation between two new classmates.</p>
+      <div class="dialog-box">
+        <div class="dialog-line">
+          <span class="speaker">Maya:</span>
+          <span>Excuse me.</span>
+          <input type="text" class="blank-input" data-answers="are you" placeholder="..." />
+          <span>Marco?</span>
+          <span class="feedback-icon"></span>
+        </div>
+        <div class="dialog-line">
+          <span class="speaker">Leo:</span>
+          <span>No, I’m not. I’m Leo.</span>
+          <span class="feedback-icon"></span>
+        </div>
+        <div class="dialog-line">
+          <span class="speaker">Maya:</span>
+          <span>Oh,</span>
+          <input type="text" class="blank-input" data-answers="sorry" placeholder="..." />
+          <span>! Hi, Leo. I’m Maya. Nice to meet you.</span>
+          <span class="feedback-icon"></span>
+        </div>
+        <div class="dialog-line">
+          <span class="speaker">Leo:</span>
+          <span>Nice to meet you, too. Where</span>
+          <input type="text" class="blank-input" data-answers="are you from" placeholder="..." />
+          <span>?</span>
+          <span class="feedback-icon"></span>
+        </div>
+        <div class="dialog-line">
+          <span class="speaker">Maya:</span>
+          <span>I’m</span>
+          <input type="text" class="blank-input" data-answers="from" placeholder="..." />
+          <span>Milan. It’s a city in Italy.</span>
+          <input type="text" class="blank-input" data-answers="and you" placeholder="..." />
+          <span>?</span>
+          <span class="feedback-icon"></span>
+        </div>
+        <div class="dialog-line">
+          <span class="speaker">Leo:</span>
+          <span>I’m from Boston, in the US. I’m</span>
+          <input type="text" class="blank-input" data-answers="american" placeholder="..." />
+          <span>!</span>
+          <span class="feedback-icon"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hidden Toggleable Answer Key -->
+    <section id="answerKeyPanel" class="answer-key-panel" aria-hidden="true">
+      <h4>Teacher Pablo • Answer Key</h4>
+      <div class="key-grid">
+        <div class="key-col">
+          <h5>Exercise 1: Greetings</h5>
+          <ul>
+            <li>1. <strong>I’m</strong> (or <em>I am</em>)</li>
+            <li>2. <strong>too</strong></li>
+            <li>3. <strong>Excuse me</strong></li>
+            <li>4. <strong>I’m not</strong> / <strong>sorry</strong></li>
+            <li>5. <strong>Are you</strong> / <strong>I am</strong></li>
+          </ul>
+        </div>
+        <div class="key-col">
+          <h5>Exercise 2: Cities &amp; Countries</h5>
+          <ul>
+            <li>1. <strong>in</strong></li>
+            <li>2. <strong>or</strong></li>
+            <li>3. <strong>a country</strong></li>
+            <li>4. <strong>Where</strong></li>
+            <li>5. <strong>What city</strong></li>
+          </ul>
+        </div>
+        <div class="key-col">
+          <h5>Exercise 3: Nationalities</h5>
+          <ul>
+            <li>1. <strong>Mexican</strong></li>
+            <li>2. <strong>Spanish</strong></li>
+            <li>3. <strong>Japanese</strong></li>
+            <li>4. <strong>British</strong></li>
+            <li>5. <strong>Where are you from</strong></li>
+            <li>6. <strong>Am I</strong> / <strong>you’re not</strong></li>
+          </ul>
+        </div>
+        <div class="key-col">
+          <h5>Exercise 4: Final Challenge</h5>
+          <ul>
+            <li>Maya 1: <strong>Are you</strong></li>
+            <li>Maya 2: <strong>sorry</strong></li>
+            <li>Leo 1: <strong>are you from</strong></li>
+            <li>Maya 3: <strong>from</strong> / <strong>And you</strong></li>
+            <li>Leo 2: <strong>American</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Grading Footer -->
+  <footer class="sticky-footer">
+    <div class="footer-inner">
+      <div id="scoreDisplay" class="score-display">Score: 0 / 26</div>
+      <div class="footer-buttons">
+        <button type="button" class="btn btn-primary" onclick="gradeWorksheet()">Check My Answers</button>
+        <button type="button" class="btn btn-secondary" id="toggleKeyBtn" onclick="toggleAnswerKey()">Show Answer Key</button>
+        <button type="button" class="btn btn-ghost" onclick="resetWorksheet()">Reset</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Forgiving string normalization for contractions, curly apostrophes, punctuation, and extra spaces
+    function normalize(str) {
+      return str
+        .toLowerCase()
+        .replace(/[\u2018\u2019\u201B\u2032]/g, "'") // curly apostrophes to straight
+        .replace(/[.,?!]/g, "")                       // strip trailing/extra punctuation
+        .replace(/\s+/g, " ")                         // collapse multiple spaces
+        .trim();
+    }
+
+    function gradeWorksheet() {
+      const fields = document.querySelectorAll('[data-answers]');
+      let correctCount = 0;
+      const totalCount = fields.length;
+
+      // Clear previous feedback icons first
+      document.querySelectorAll('.feedback-icon').forEach(icon => {
+        icon.textContent = '';
+        icon.style.color = '';
+      });
+
+      fields.forEach(field => {
+        const userVal = normalize(field.value);
+        const accepted = field.getAttribute('data-answers')
+          .split('|')
+          .map(ans => normalize(ans));
+
+        field.classList.remove('is-correct', 'is-incorrect');
+
+        const container = field.closest('.question-item, .dialog-line');
+        const icon = container ? container.querySelector('.feedback-icon') : null;
+
+        if (userVal !== '' && accepted.includes(userVal)) {
+          field.classList.add('is-correct');
+          correctCount++;
+          if (icon && icon.textContent !== '✗') {
+            icon.textContent = '✓';
+            icon.style.color = '#1E7E48';
+          }
+        } else {
+          field.classList.add('is-incorrect');
+          if (icon) {
+            icon.textContent = '✗';
+            icon.style.color = '#B82538';
+          }
+        }
+      });
+
+      const percentage = Math.round((correctCount / totalCount) * 100);
+      document.getElementById('scoreDisplay').textContent =
+        `Score: ${correctCount} / ${totalCount} (${percentage}%)`;
+    }
+
+    function toggleAnswerKey() {
+      const panel = document.getElementById('answerKeyPanel');
+      const btn = document.getElementById('toggleKeyBtn');
+      const isVisible = panel.classList.toggle('visible');
+      panel.setAttribute('aria-hidden', !isVisible);
+      btn.textContent = isVisible ? 'Hide Answer Key' : 'Show Answer Key';
+      if (isVisible) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function resetWorksheet() {
+      const fields = document.querySelectorAll('[data-answers]');
+      fields.forEach(field => {
+        field.value = '';
+        field.classList.remove('is-correct', 'is-incorrect');
+      });
+      document.querySelectorAll('.feedback-icon').forEach(icon => {
+        icon.textContent = '';
+      });
+      document.getElementById('scoreDisplay').textContent = `Score: 0 / ${fields.length}`;
+    }
+  </script>
+</body>
+</html>
